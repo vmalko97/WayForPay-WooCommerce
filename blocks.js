@@ -7,7 +7,14 @@
 	const el = wp.element.createElement;
 	const decode = wp.htmlEntities.decodeEntities;
 	const title = decode( settings.title || 'WayForPay' );
-	const Label = ( { components } ) => el( components.PaymentMethodLabel, { text: title } );
+	const Label = ( { components } ) => el(
+		'span',
+		{ style: { display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px' } },
+		el( components.PaymentMethodLabel, { text: title } ),
+		...Object.entries( settings.logos || {} ).map( ( [ alt, src ] ) =>
+			el( 'img', { key: alt, alt, src, style: { height: '22px', width: 'auto' } } )
+		)
+	);
 	const Content = () => el( 'div', null, decode( settings.description || '' ) );
 
 	wc.wcBlocksRegistry.registerPaymentMethod( {

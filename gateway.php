@@ -21,6 +21,9 @@ final class Gateway extends \WC_Payment_Gateway {
 				'title' => 'Опис', 'type' => 'textarea',
 				'default' => 'Оплата карткою, Apple Pay або Google Pay на сторінці WayForPay.',
 			],
+			'logos' => [
+				'title' => 'Show payment logos', 'type' => 'checkbox', 'default' => 'yes',
+			],
 			'test_mode' => [
 				'title' => 'Test mode', 'type' => 'checkbox', 'default' => test_mode() ? 'yes' : 'no',
 				'description' => 'Use the public demo merchant on local or staging sites only.',
@@ -39,6 +42,28 @@ final class Gateway extends \WC_Payment_Gateway {
 		$this->description = $this->get_option( 'description' );
 		add_action( 'woocommerce_update_options_payment_gateways_' . ID, [ $this, 'process_admin_options' ] );
 		add_action( 'woocommerce_receipt_' . ID, [ $this, 'receipt' ] );
+	}
+
+	public function logos() {
+		if ( 'yes' !== $this->get_option( 'logos' ) ) {
+			return [];
+		}
+		$logos = [ 'WayForPay' => plugins_url( 'assets/wayforpay.png', __FILE__ ) ];
+		foreach ( [ 'Visa', 'Mastercard', 'Apple Pay', 'Google Pay' ] as $brand ) {
+			$path = '/assets/images/payment-methods/' . strtolower( str_replace( ' ', '', $brand ) ) . '.svg';
+			if ( file_exists( WC_ABSPATH . ltrim( $path, '/' ) ) ) {
+				$logos[ $brand ] = WC()->plugin_url() . $path;
+			}
+		}
+		return $logos;
+	}
+
+	public function get_icon() {
+		$html = '';
+		foreach ( $this->logos() as $brand => $url ) {
+			$html .= sprintf( '<img src="%s" alt="%s" style="float:none;height:22px;width:auto;margin:2px;vertical-align:middle">', esc_url( $url ), esc_attr( $brand ) );
+		}
+		return apply_filters( 'woocommerce_gateway_icon', $html, $this->id );
 	}
 
 	public function is_available() {

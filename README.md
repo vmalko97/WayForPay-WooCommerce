@@ -11,3 +11,7 @@
 ## Test mode
 
 Use the official demo merchant on local or staging sites only. Live credentials are stored separately. Each payment attempt keeps its mode. Start a new attempt for legacy demo orders.
+
+## Logos
+
+The logo setting controls both checkouts. WayForPay artwork comes from the original gateway. The other four images use installed WooCommerce assets.
