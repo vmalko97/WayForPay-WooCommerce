@@ -21,6 +21,7 @@ function handle_callback() {
 	if ( ! $key || $account !== $parts[0]
 		|| ! is_string( $data['merchantSignature'] ?? null )
 		|| ! hash_equals( hash_hmac( 'md5', implode( ';', $parts ), $key ), $data['merchantSignature'] ) ) {
+		log_event( 'Callback signature rejected', 0, 'warning' );
 		wp_send_json( [ 'error' => 'Invalid signature' ], 403 );
 	}
 
@@ -42,8 +43,10 @@ function handle_callback() {
 		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
 	}
 	if ( ! $accepted ) {
+		log_event( 'Callback order mismatch', $matches[1], 'warning' );
 		wp_send_json( [ 'error' => 'Order mismatch' ], 409 );
 	}
+	log_event( 'Callback accepted', $matches[1] );
 	$answer = [ 'orderReference' => $ref, 'status' => 'accept', 'time' => time() ];
 	$answer['signature'] = hash_hmac( 'md5', implode( ';', $answer ), $key );
 	wp_send_json( $answer );

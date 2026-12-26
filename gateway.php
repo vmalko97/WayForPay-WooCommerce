@@ -21,6 +21,10 @@ final class Gateway extends \WC_Payment_Gateway {
 				'title' => 'Опис', 'type' => 'textarea',
 				'default' => 'Оплата карткою, Apple Pay або Google Pay на сторінці WayForPay.',
 			],
+			'logging' => [
+				'title' => 'Enable diagnostic logging', 'type' => 'checkbox', 'default' => 'no',
+				'description' => 'WooCommerce → Status → Logs → wfp-checkout',
+			],
 			'logos' => [
 				'title' => 'Show payment logos', 'type' => 'checkbox', 'default' => 'yes',
 			],
@@ -82,6 +86,7 @@ final class Gateway extends \WC_Payment_Gateway {
 		$order->add_meta_data( '_wfp_attempt', $reference );
 		$order->update_meta_data( '_wfp_mode_' . $reference, test_mode() ? 'test' : 'live' );
 		$order->save_meta_data();
+		log_event( 'Payment attempt created', $order_id );
 		return [
 			'result'   => 'success',
 			'redirect' => $order->get_checkout_payment_url( true ),

@@ -15,3 +15,7 @@ Use the official demo merchant on local or staging sites only. Live credentials 
 ## Logos
 
 The logo setting controls both checkouts. WayForPay artwork comes from the original gateway. The other four images use installed WooCommerce assets.
+
+## Logging
+
+Enable diagnostic logging to see events in WooCommerce → Status → Logs → wfp-checkout. Logs contain event names and order IDs only.

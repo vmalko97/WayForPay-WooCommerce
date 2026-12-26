@@ -17,6 +17,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 const ID = 'wfp_checkout';
 
 require_once __DIR__ . '/credentials.php';
+require_once __DIR__ . '/logger.php';
 
 add_action( 'before_woocommerce_init', static function () {
 	if ( class_exists( FeaturesUtil::class ) ) {
