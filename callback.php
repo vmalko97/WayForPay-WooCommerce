@@ -8,8 +8,8 @@ function handle_callback() {
 		wp_send_json( [ 'error' => 'POST required' ], 405 );
 	}
 	$data = json_decode( file_get_contents( 'php://input' ), true );
-	$settings = get_option( 'woocommerce_' . ID . '_settings', [] );
-	$key = $settings['secret_key'] ?? '';
+	$mode = DEMO_ACCOUNT === ( $data['merchantAccount'] ?? '' ) ? 'test' : 'live';
+	[ $account, $key ] = credentials( $mode ) ?: [ '', '' ];
 	$parts = [];
 	foreach ( [ 'merchantAccount', 'orderReference', 'amount', 'currency', 'authCode', 'cardPan', 'transactionStatus', 'reasonCode' ] as $field ) {
 		$value = $data[ $field ] ?? '';
@@ -18,7 +18,7 @@ function handle_callback() {
 		}
 		$parts[] = $value;
 	}
-	if ( ! $key || ! merchant_allowed( $settings['merchant_account'] ?? '' ) || $settings['merchant_account'] !== $parts[0]
+	if ( ! $key || $account !== $parts[0]
 		|| ! is_string( $data['merchantSignature'] ?? null )
 		|| ! hash_equals( hash_hmac( 'md5', implode( ';', $parts ), $key ), $data['merchantSignature'] ) ) {
 		wp_send_json( [ 'error' => 'Invalid signature' ], 403 );
@@ -53,6 +53,8 @@ function apply_notification( $order, $data ) {
 	$ref = $data['orderReference'];
 	if ( ! $order instanceof \WC_Order || ID !== $order->get_payment_method()
 		|| ! in_array( $ref, wp_list_pluck( $order->get_meta( '_wfp_attempt', false ), 'value' ), true )
+		|| ( ! $order->meta_exists( '_wfp_mode_' . $ref ) && DEMO_ACCOUNT === $data['merchantAccount'] )
+		|| ( credentials( attempt_mode( $order, $ref ) )[0] ?? null ) !== $data['merchantAccount']
 		|| $order->get_currency() !== ( $data['currency'] ?? '' )
 		|| wc_format_decimal( $order->get_total(), 2 ) !== wc_format_decimal( $data['amount'], 2 ) ) {
 		return false;

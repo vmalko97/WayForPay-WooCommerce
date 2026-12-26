@@ -16,17 +16,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 const ID = 'wfp_checkout';
 
-// The legacy demo account has a publicly documented secret.
-function merchant_allowed( $account ) {
-	if ( ! $account ) {
-		return false;
-	}
-	if ( ! in_array( strtolower( $account ), [ 'test_merch_n1', 'test_merchant' ], true ) ) {
-		return true;
-	}
-	return 'production' !== wp_get_environment_type()
-		|| preg_match( '/(?:\.local|\.test|^localhost|^127\.0\.0\.1)$/iD', wp_parse_url( home_url(), PHP_URL_HOST ) );
-}
+require_once __DIR__ . '/credentials.php';
 
 add_action( 'before_woocommerce_init', static function () {
 	if ( class_exists( FeaturesUtil::class ) ) {

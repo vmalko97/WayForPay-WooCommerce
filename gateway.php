@@ -21,6 +21,10 @@ final class Gateway extends \WC_Payment_Gateway {
 				'title' => 'Опис', 'type' => 'textarea',
 				'default' => 'Оплата карткою, Apple Pay або Google Pay на сторінці WayForPay.',
 			],
+			'test_mode' => [
+				'title' => 'Test mode', 'type' => 'checkbox', 'default' => test_mode() ? 'yes' : 'no',
+				'description' => 'Use the public demo merchant on local or staging sites only.',
+			],
 			'merchant_account' => [ 'title' => 'Merchant Account', 'type' => 'text' ],
 			'secret_key'       => [ 'title' => 'Merchant Secret Key', 'type' => 'password' ],
 			'domain'           => [
@@ -31,14 +35,14 @@ final class Gateway extends \WC_Payment_Gateway {
 		];
 		$this->init_settings();
 		$this->enabled = $this->get_option( 'enabled' );
-		$this->title = $this->get_option( 'title' );
+		$this->title = $this->get_option( 'title' ) . ( test_mode() ? ' (TEST)' : '' );
 		$this->description = $this->get_option( 'description' );
 		add_action( 'woocommerce_update_options_payment_gateways_' . ID, [ $this, 'process_admin_options' ] );
 		add_action( 'woocommerce_receipt_' . ID, [ $this, 'receipt' ] );
 	}
 
 	public function is_available() {
-		return parent::is_available() && merchant_allowed( $this->get_option( 'merchant_account' ) ) && $this->get_option( 'secret_key' );
+		return parent::is_available() && credentials( test_mode() ? 'test' : 'live' );
 	}
 
 	public function process_payment( $order_id ) {
@@ -51,6 +55,7 @@ final class Gateway extends \WC_Payment_Gateway {
 		$reference = $order_id . '_' . bin2hex( random_bytes( 12 ) );
 		$order->update_meta_data( '_wfp_reference', $reference );
 		$order->add_meta_data( '_wfp_attempt', $reference );
+		$order->update_meta_data( '_wfp_mode_' . $reference, test_mode() ? 'test' : 'live' );
 		$order->save_meta_data();
 		return [
 			'result'   => 'success',
@@ -61,15 +66,17 @@ final class Gateway extends \WC_Payment_Gateway {
 	public function receipt( $order_id ) {
 		$order = wc_get_order( $order_id );
 		if ( ! $order || ID !== $order->get_payment_method() || ! $order->needs_payment()
-			|| ! $this->is_available() || ! $order->get_meta( '_wfp_reference' ) ) {
+			|| ! $this->is_available() || ! $order->get_meta( '_wfp_reference' )
+			|| attempt_mode( $order, $order->get_meta( '_wfp_reference' ) ) !== ( test_mode() ? 'test' : 'live' ) ) {
 			wc_print_notice( 'Оплата WayForPay недоступна.', 'error' );
 			return;
 		}
 
+		[ $account, $key ] = credentials( test_mode() ? 'test' : 'live' );
 		// One line keeps shipping, discounts, fees and tax in the exact order total.
 		$amount = wc_format_decimal( $order->get_total(), 2 );
 		$fields = [
-			'merchantAccount'    => $this->get_option( 'merchant_account' ),
+			'merchantAccount'    => $account,
 			'merchantDomainName' => $this->get_option( 'domain' ) ?: wp_parse_url( home_url(), PHP_URL_HOST ),
 			'orderReference'     => $order->get_meta( '_wfp_reference' ),
 			'orderDate'          => $order->get_date_created()->getTimestamp(),
@@ -79,7 +86,7 @@ final class Gateway extends \WC_Payment_Gateway {
 			'productCount[]'     => 1,
 			'productPrice[]'     => $amount,
 		];
-		$fields['merchantSignature'] = hash_hmac( 'md5', implode( ';', $fields ), $this->get_option( 'secret_key' ) );
+		$fields['merchantSignature'] = hash_hmac( 'md5', implode( ';', $fields ), $key );
 		$fields['merchantAuthType'] = 'SimpleSignature';
 		$fields['merchantTransactionType'] = 'SALE';
 		$fields['returnUrl'] = $this->get_return_url( $order );
