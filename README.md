@@ -19,3 +19,7 @@ The logo setting controls both checkouts. WayForPay artwork comes from the origi
 ## Logging
 
 Enable diagnostic logging to see events in WooCommerce → Status → Logs → wfp-checkout. Logs contain event names and order IDs only.
+
+## Payment checks
+
+Use the order action “Check WayForPay payment” for a signed CHECK_STATUS request. Action Scheduler also checks unpaid attempts after 5, 20 and 50 minutes. Ensure WP-Cron or a queue runner is working.

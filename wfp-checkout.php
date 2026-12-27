@@ -18,6 +18,9 @@ const ID = 'wfp_checkout';
 
 require_once __DIR__ . '/credentials.php';
 require_once __DIR__ . '/logger.php';
+require_once __DIR__ . '/api.php';
+require_once __DIR__ . '/callback.php';
+require_once __DIR__ . '/status.php';
 
 add_action( 'before_woocommerce_init', static function () {
 	if ( class_exists( FeaturesUtil::class ) ) {
@@ -39,6 +42,5 @@ add_action( 'woocommerce_blocks_payment_method_type_registration', static functi
 } );
 
 add_action( 'woocommerce_api_wfp_checkout', static function () {
-	require_once __DIR__ . '/callback.php';
 	handle_callback();
 } );

@@ -86,6 +86,7 @@ final class Gateway extends \WC_Payment_Gateway {
 		$order->add_meta_data( '_wfp_attempt', $reference );
 		$order->update_meta_data( '_wfp_mode_' . $reference, test_mode() ? 'test' : 'live' );
 		$order->save_meta_data();
+		schedule_checks( $order->get_id(), $reference );
 		log_event( 'Payment attempt created', $order_id );
 		return [
 			'result'   => 'success',
