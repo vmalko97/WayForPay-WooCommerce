@@ -16,7 +16,7 @@ function check_payment( $id, $ref, $manual = false ) {
 	}
 	$data = api_request( $order, $ref, 'CHECK_STATUS' );
 	$ok = $data && with_order_lock( $id, static function ( $fresh ) use ( $data ) {
-		return apply_notification( $fresh, $data );
+		return apply_notification( $fresh, $data, true );
 	} );
 	if ( $manual ) {
 		$order->add_order_note( $ok

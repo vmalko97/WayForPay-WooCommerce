@@ -38,7 +38,7 @@ function handle_callback() {
 	wp_send_json( $answer );
 }
 
-function apply_notification( $order, $data ) {
+function matches_payment( $order, $data ) {
 	$ref = $data['orderReference'];
 	if ( ! $order instanceof \WC_Order || ID !== $order->get_payment_method()
 		|| ! in_array( $ref, wp_list_pluck( $order->get_meta( '_wfp_attempt', false ), 'value' ), true )
@@ -50,10 +50,18 @@ function apply_notification( $order, $data ) {
 		return false;
 	}
 
+	return true;
+}
+
+function apply_notification( $order, $data, $direct = false ) {
+	if ( ! matches_payment( $order, $data ) ) {
+		return false;
+	}
+	$ref = $data['orderReference'];
 	switch ( $data['transactionStatus'] ) {
 		case 'Approved':
 			if ( $ref === $order->get_transaction_id() ) {
-				return true;
+				return ! $direct || reconcile_refunds( $order, $data );
 			}
 			return $order->has_status( [ 'pending', 'failed', 'on-hold', 'cancelled' ] )
 				&& $order->payment_complete( $ref );
@@ -64,13 +72,16 @@ function apply_notification( $order, $data ) {
 			}
 			break;
 		case 'Refunded':
-			if ( $order->has_status( 'refunded' ) ) {
-				return true;
-			}
-			if ( $ref !== $order->get_transaction_id() || ! $order->is_paid() ) {
+		case 'Voided':
+			if ( $ref !== $order->get_transaction_id() ) {
 				return false;
 			}
-			$order->update_status( 'refunded', 'WayForPay: кошти повернуто.' );
+			if ( $direct ) {
+				return reconcile_refunds( $order, $data );
+			}
+			if ( ! $order->has_status( 'refunded' ) ) {
+				as_enqueue_async_action( 'wfp_checkout_reconcile', [ $order->get_id(), $ref ], ID, true );
+			}
 			break;
 	}
 	return true;

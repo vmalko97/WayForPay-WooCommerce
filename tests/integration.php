@@ -25,6 +25,17 @@ add_filter( 'pre_http_request', static function ( $result, $args, $url ) use ( &
 		return hash_hmac( 'md5', implode( ';', $values ), WFPCheckout\DEMO_KEY );
 	};
 	$data = [ 'merchantAccount' => $parts[0], 'orderReference' => $parts[1] ];
+	if ( 'REFUND' === $body['transactionType'] ) {
+		$parts[] = $body['amount'];
+		$parts[] = $body['currency'];
+		wfp_expect( $sign( $parts ) === $body['merchantSignature'], 'refund request signature' );
+		$refunded += $body['amount'];
+		$data += [ 'transactionStatus' => 'Refunded', 'reasonCode' => 1100 ];
+		if ( 10 == $refunded ) {
+			$data['merchantSignature'] = $sign( $data );
+		}
+		return [ 'response' => [ 'code' => 200 ], 'body' => wp_json_encode( $data ) ];
+	}
 	wfp_expect( 'CHECK_STATUS' === $body['transactionType'] && $sign( $parts ) === $body['merchantSignature'], 'status request signature' );
 	$data += [ 'amount' => 10, 'currency' => 'UAH', 'authCode' => '123', 'cardPan' => '41***22', 'transactionStatus' => 'Approved', 'reasonCode' => 1100 ];
 	$data['merchantSignature'] = $bad ? 'invalid' : $sign( $data );
@@ -49,6 +60,13 @@ try {
 	$bad = false;
 	do_action( 'woocommerce_order_action_wfp_check', $order );
 	wfp_expect( wc_get_order( $id )->get_transaction_id() === $ref, 'manual check confirms payment' );
+	foreach ( [ 3.25, 6.75 ] as $amount ) {
+		$result = wc_create_refund( [ 'order_id' => $id, 'amount' => $amount, 'refund_payment' => true ] );
+		wfp_expect( ! is_wp_error( $result ), 'refund ' . $amount );
+		do_action( 'woocommerce_order_action_wfp_check', wc_get_order( $id ) );
+		wfp_expect( (float) wc_get_order( $id )->get_total_refunded() === (float) $refunded, 'no duplicate refunds' );
+	}
+	wfp_expect( wc_get_order( $id )->has_status( 'refunded' ), 'fully refunded' );
 } finally {
 	if ( isset( $ref ) ) {
 		as_unschedule_all_actions( 'wfp_checkout_check', [ $id, $ref ], 'wfp_checkout' );

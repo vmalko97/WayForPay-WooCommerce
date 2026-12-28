@@ -9,7 +9,7 @@ final class Gateway extends \WC_Payment_Gateway {
 		$this->method_title = 'WayForPay Checkout';
 		$this->method_description = 'WayForPay Purchase. Для підтвердження оплати потрібен публічний HTTPS URL. Service URL: ' . esc_url( WC()->api_request_url( ID ) );
 		$this->has_fields = false;
-		$this->supports = [ 'products' ];
+		$this->supports = [ 'products', 'refunds' ];
 		$this->form_fields = [
 			'enabled'          => [
 				'title' => 'Увімкнути WayForPay', 'type' => 'checkbox', 'default' => 'no',
@@ -72,6 +72,12 @@ final class Gateway extends \WC_Payment_Gateway {
 
 	public function is_available() {
 		return parent::is_available() && credentials( test_mode() ? 'test' : 'live' );
+	}
+
+	public function process_refund( $order_id, $amount = null, $reason = '' ) {
+		return with_order_lock( $order_id, static function ( $order ) use ( $amount, $reason ) {
+			return refund_payment( $order, $amount, $reason );
+		} ) ?? new \WP_Error( 'wfp_busy', __( 'The order is busy. Try again later.', 'wfp-checkout' ) );
 	}
 
 	public function process_payment( $order_id ) {

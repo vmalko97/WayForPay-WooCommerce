@@ -21,6 +21,7 @@ require_once __DIR__ . '/logger.php';
 require_once __DIR__ . '/api.php';
 require_once __DIR__ . '/callback.php';
 require_once __DIR__ . '/status.php';
+require_once __DIR__ . '/refunds.php';
 
 add_action( 'before_woocommerce_init', static function () {
 	if ( class_exists( FeaturesUtil::class ) ) {
