@@ -110,7 +110,6 @@ final class Gateway extends \WC_Payment_Gateway {
 		}
 
 		[ $account, $key ] = credentials( test_mode() ? 'test' : 'live' );
-		// One line keeps shipping, discounts, fees and tax in the exact order total.
 		$amount = wc_format_decimal( $order->get_total(), 2 );
 		$fields = [
 			'merchantAccount'    => $account,
@@ -119,11 +118,11 @@ final class Gateway extends \WC_Payment_Gateway {
 			'orderDate'          => $order->get_date_created()->getTimestamp(),
 			'amount'             => $amount,
 			'currency'           => $order->get_currency(),
-			'productName[]'      => 'Замовлення №' . $order->get_id(),
-			'productCount[]'     => 1,
-			'productPrice[]'     => $amount,
 		];
-		$fields['merchantSignature'] = hash_hmac( 'md5', implode( ';', $fields ), $key );
+		$items = purchase_items( $order );
+		$parts = array_merge( array_values( $fields ), ...array_values( $items ) );
+		$fields += $items;
+		$fields['merchantSignature'] = hash_hmac( 'md5', implode( ';', $parts ), $key );
 		$fields['merchantAuthType'] = 'SimpleSignature';
 		$fields['merchantTransactionType'] = 'SALE';
 		$fields['returnUrl'] = $this->get_return_url( $order );
@@ -133,7 +132,9 @@ final class Gateway extends \WC_Payment_Gateway {
 
 		echo '<form id="wfp-payment" method="post" action="https://secure.wayforpay.com/pay" accept-charset="UTF-8">';
 		foreach ( $fields as $name => $value ) {
-			printf( '<input type="hidden" name="%s" value="%s">', esc_attr( $name ), esc_attr( $value ) );
+			foreach ( (array) $value as $entry ) {
+				printf( '<input type="hidden" name="%s" value="%s">', esc_attr( $name ), esc_attr( $entry ) );
+			}
 		}
 		echo '<button class="button alt" type="submit">Перейти до оплати WayForPay</button></form>';
 		wp_print_inline_script_tag( 'document.getElementById("wfp-payment").submit();' );
