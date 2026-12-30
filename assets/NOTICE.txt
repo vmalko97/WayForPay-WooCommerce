@@ -1,0 +1,4 @@
+wayforpay.png is an unchanged copy of assets/img/w4p.png from WooCommerce WayForPay Payments 1.0, by WayForPay.
+Source: https://github.com/wayforpay/Word-Press-Woocommerce
+License: GNU General Public License version 3.0 (see COPYING-GPL-3.txt).
+The trademark belongs to its owner. No endorsement is implied.
