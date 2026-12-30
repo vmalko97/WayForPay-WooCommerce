@@ -7,37 +7,37 @@ final class Gateway extends \WC_Payment_Gateway {
 	public function __construct() {
 		$this->id = ID;
 		$this->method_title = 'WayForPay Checkout';
-		$this->method_description = 'WayForPay Purchase. Для підтвердження оплати потрібен публічний HTTPS URL. Service URL: ' . esc_url( WC()->api_request_url( ID ) );
+		$this->method_description = __( 'WayForPay requires a public HTTPS URL for callbacks. Service URL', 'wfp-checkout' ) . ' ' . esc_url( WC()->api_request_url( ID ) );
 		$this->has_fields = false;
 		$this->supports = [ 'products', 'refunds' ];
 		$this->form_fields = [
 			'enabled'          => [
-				'title' => 'Увімкнути WayForPay', 'type' => 'checkbox', 'default' => 'no',
+				'title' => __( 'Enable WayForPay', 'wfp-checkout' ), 'type' => 'checkbox', 'default' => 'no',
 			],
 			'title'            => [
-				'title' => 'Назва', 'type' => 'text', 'default' => 'WayForPay',
+				'title' => __( 'Title', 'wfp-checkout' ), 'type' => 'text', 'default' => 'WayForPay',
 			],
 			'description'      => [
-				'title' => 'Опис', 'type' => 'textarea',
-				'default' => 'Оплата карткою, Apple Pay або Google Pay на сторінці WayForPay.',
+				'title' => __( 'Description', 'wfp-checkout' ), 'type' => 'textarea',
+				'default' => __( 'Pay by card, Apple Pay or Google Pay on WayForPay.', 'wfp-checkout' ),
 			],
 			'logging' => [
-				'title' => 'Enable diagnostic logging', 'type' => 'checkbox', 'default' => 'no',
-				'description' => 'WooCommerce → Status → Logs → wfp-checkout',
+				'title' => __( 'Enable diagnostic logging', 'wfp-checkout' ), 'type' => 'checkbox', 'default' => 'no',
+				'description' => __( 'WooCommerce → Status → Logs → wfp-checkout', 'wfp-checkout' ),
 			],
 			'logos' => [
-				'title' => 'Show payment logos', 'type' => 'checkbox', 'default' => 'yes',
+				'title' => __( 'Show payment logos', 'wfp-checkout' ), 'type' => 'checkbox', 'default' => 'yes',
 			],
 			'test_mode' => [
-				'title' => 'Test mode', 'type' => 'checkbox', 'default' => test_mode() ? 'yes' : 'no',
-				'description' => 'Use the public demo merchant on local or staging sites only.',
+				'title' => __( 'Test mode', 'wfp-checkout' ), 'type' => 'checkbox', 'default' => test_mode() ? 'yes' : 'no',
+				'description' => __( 'Use the public demo merchant on local or staging sites only.', 'wfp-checkout' ),
 			],
-			'merchant_account' => [ 'title' => 'Merchant Account', 'type' => 'text' ],
-			'secret_key'       => [ 'title' => 'Merchant Secret Key', 'type' => 'password' ],
+			'merchant_account' => [ 'title' => __( 'Merchant Account', 'wfp-checkout' ), 'type' => 'text' ],
+			'secret_key'       => [ 'title' => __( 'Merchant Secret Key', 'wfp-checkout' ), 'type' => 'password' ],
 			'domain'           => [
-				'title' => 'Домен магазину', 'type' => 'text',
+				'title' => __( 'Store domain', 'wfp-checkout' ), 'type' => 'text',
 				'placeholder' => wp_parse_url( home_url(), PHP_URL_HOST ),
-				'description' => 'Домен у WayForPay без https://. За замовчуванням використовується домен сайту.',
+				'description' => __( 'WayForPay domain without https://. Defaults to the site domain.', 'wfp-checkout' ),
 			],
 		];
 		$this->init_settings();
@@ -83,7 +83,7 @@ final class Gateway extends \WC_Payment_Gateway {
 	public function process_payment( $order_id ) {
 		$order = wc_get_order( $order_id );
 		if ( ! $order || ! $this->is_available() || ! $order->needs_payment() ) {
-			throw new \Exception( 'Оплата WayForPay недоступна.' );
+			throw new \Exception( __( 'WayForPay payment is unavailable.', 'wfp-checkout' ) );
 		}
 
 		// A new checkout attempt gets its own reference. Refreshing the form reuses it.
@@ -105,7 +105,7 @@ final class Gateway extends \WC_Payment_Gateway {
 		if ( ! $order || ID !== $order->get_payment_method() || ! $order->needs_payment()
 			|| ! $this->is_available() || ! $order->get_meta( '_wfp_reference' )
 			|| attempt_mode( $order, $order->get_meta( '_wfp_reference' ) ) !== ( test_mode() ? 'test' : 'live' ) ) {
-			wc_print_notice( 'Оплата WayForPay недоступна.', 'error' );
+			wc_print_notice( __( 'WayForPay payment is unavailable.', 'wfp-checkout' ), 'error' );
 			return;
 		}
 
@@ -127,7 +127,8 @@ final class Gateway extends \WC_Payment_Gateway {
 		$fields['merchantTransactionType'] = 'SALE';
 		$fields['returnUrl'] = $this->get_return_url( $order );
 		$fields['serviceUrl'] = WC()->api_request_url( ID );
-		$fields['language'] = 'uk' === substr( get_locale(), 0, 2 ) ? 'UA' : 'AUTO';
+		$language = strtoupper( substr( get_locale(), 0, 2 ) );
+		$fields['language'] = 'UK' === $language ? 'UA' : ( in_array( $language, [ 'RU', 'EN', 'DE', 'IT', 'RO', 'ES', 'PL', 'SK', 'FR', 'LV', 'CS' ], true ) ? $language : 'AUTO' );
 		$fields['clientEmail'] = $order->get_billing_email();
 
 		echo '<form id="wfp-payment" method="post" action="https://secure.wayforpay.com/pay" accept-charset="UTF-8">';
@@ -136,7 +137,7 @@ final class Gateway extends \WC_Payment_Gateway {
 				printf( '<input type="hidden" name="%s" value="%s">', esc_attr( $name ), esc_attr( $entry ) );
 			}
 		}
-		echo '<button class="button alt" type="submit">Перейти до оплати WayForPay</button></form>';
+		echo '<button class="button alt" type="submit">' . esc_html__( 'Continue to WayForPay', 'wfp-checkout' ) . '</button></form>';
 		wp_print_inline_script_tag( 'document.getElementById("wfp-payment").submit();' );
 	}
 }

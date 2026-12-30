@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wfp-checkout 1.1.0\n"
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Enable WayForPay"
+msgstr "Увімкнути WayForPay"
+
+msgid "Title"
+msgstr "Назва"
+
+msgid "Description"
+msgstr "Опис"
+
+msgid "Pay by card, Apple Pay or Google Pay on WayForPay."
+msgstr "Оплата карткою, Apple Pay або Google Pay на сторінці WayForPay."
+
+msgid "Enable diagnostic logging"
+msgstr "Увімкнути журнал діагностики"
+
+msgid "WooCommerce \u2192 Status \u2192 Logs \u2192 wfp-checkout"
+msgstr "WooCommerce → Статус → Журнали → wfp-checkout"
+
+msgid "Show payment logos"
+msgstr "Показувати логотипи платіжних систем"
+
+msgid "Test mode"
+msgstr "Тестовий режим"
+
+msgid "Use the public demo merchant on local or staging sites only."
+msgstr "Використовуйте публічний демоакаунт лише на локальному або тестовому сайті."
+
+msgid "Merchant Account"
+msgstr "Логін продавця (Merchant Account)"
+
+msgid "Merchant Secret Key"
+msgstr "Секретний ключ (Merchant Secret Key)"
+
+msgid "Store domain"
+msgstr "Домен магазину"
+
+msgid "WayForPay domain without https://. Defaults to the site domain."
+msgstr "Домен у WayForPay без https://. За замовчуванням використовується домен сайту."
+
+msgid "WayForPay payment is unavailable."
+msgstr "Оплата WayForPay недоступна."
+
+msgid "Continue to WayForPay"
+msgstr "Перейти до оплати WayForPay"
+
+msgid "WayForPay requires a public HTTPS URL for callbacks. Service URL"
+msgstr "Для сповіщень WayForPay потрібна публічна HTTPS-адреса. Service URL"
+
+msgid "The order is busy. Try again later."
+msgstr "Замовлення обробляється. Спробуйте пізніше."
+
+msgid "Refund not confirmed. Check the WayForPay status before retrying."
+msgstr "Повернення не підтверджено. Перед повторною спробою перевірте статус у WayForPay."
+
+msgid "Refund confirmed by WayForPay"
+msgstr "WayForPay підтвердив повернення коштів"
+
+msgid "WayForPay status: %s"
+msgstr "Статус WayForPay: %s"
+
+msgid "WayForPay could not verify the payment status."
+msgstr "Не вдалося підтвердити статус платежу WayForPay."
+
+msgid "Check WayForPay payment"
+msgstr "Перевірити оплату WayForPay"
+
+msgid "WayForPay payments for classic and block checkout."
+msgstr "Оплата через WayForPay у класичному та блоковому оформленні замовлення."

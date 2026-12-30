@@ -1,0 +1,116 @@
+# Copyright (C) 2026
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WayForPay Checkout for WooCommerce 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wfp-checkout\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-30T12:09:25+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wfp-checkout\n"
+
+#. Plugin Name of the plugin
+#: wfp-checkout.php
+msgid "WayForPay Checkout for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: wfp-checkout.php
+msgid "WayForPay payments for classic and block checkout."
+msgstr ""
+
+#: gateway.php:10
+msgid "WayForPay requires a public HTTPS URL for callbacks. Service URL"
+msgstr ""
+
+#: gateway.php:15
+msgid "Enable WayForPay"
+msgstr ""
+
+#: gateway.php:18
+msgid "Title"
+msgstr ""
+
+#: gateway.php:21
+msgid "Description"
+msgstr ""
+
+#: gateway.php:22
+msgid "Pay by card, Apple Pay or Google Pay on WayForPay."
+msgstr ""
+
+#: gateway.php:25
+msgid "Enable diagnostic logging"
+msgstr ""
+
+#: gateway.php:26
+msgid "WooCommerce → Status → Logs → wfp-checkout"
+msgstr ""
+
+#: gateway.php:29
+msgid "Show payment logos"
+msgstr ""
+
+#: gateway.php:32
+msgid "Test mode"
+msgstr ""
+
+#: gateway.php:33
+msgid "Use the public demo merchant on local or staging sites only."
+msgstr ""
+
+#: gateway.php:35
+msgid "Merchant Account"
+msgstr ""
+
+#: gateway.php:36
+msgid "Merchant Secret Key"
+msgstr ""
+
+#: gateway.php:38
+msgid "Store domain"
+msgstr ""
+
+#: gateway.php:40
+msgid "WayForPay domain without https://. Defaults to the site domain."
+msgstr ""
+
+#: gateway.php:80
+msgid "The order is busy. Try again later."
+msgstr ""
+
+#: gateway.php:86
+#: gateway.php:108
+msgid "WayForPay payment is unavailable."
+msgstr ""
+
+#: gateway.php:140
+msgid "Continue to WayForPay"
+msgstr ""
+
+#: refunds.php:24
+msgid "Refund not confirmed. Check the WayForPay status before retrying."
+msgstr ""
+
+#: refunds.php:74
+msgid "Refund confirmed by WayForPay"
+msgstr ""
+
+#. translators: %s is the transaction status returned by WayForPay.
+#: status.php:24
+#, php-format
+msgid "WayForPay status: %s"
+msgstr ""
+
+#: status.php:25
+msgid "WayForPay could not verify the payment status."
+msgstr ""
+
+#: status.php:35
+msgid "Check WayForPay payment"
+msgstr ""

@@ -1,8 +1,10 @@
 <?php
 /**
  * Plugin Name: WayForPay Checkout for WooCommerce
- * Description: Оплата через WayForPay у класичному та блоковому оформленні замовлення.
- * Version: 1.0.0
+ * Description: WayForPay payments for classic and block checkout.
+ * Version: 1.1.0
+ * Text Domain: wfp-checkout
+ * Domain Path: /languages
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * WC tested up to: 11.4
@@ -15,6 +17,10 @@ defined( 'ABSPATH' ) || exit;
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 const ID = 'wfp_checkout';
+
+add_action( 'init', static function () {
+	load_plugin_textdomain( 'wfp-checkout', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}, 0 );
 
 require_once __DIR__ . '/credentials.php';
 require_once __DIR__ . '/logger.php';

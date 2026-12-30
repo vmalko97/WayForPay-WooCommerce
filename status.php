@@ -20,6 +20,7 @@ function check_payment( $id, $ref, $manual = false ) {
 	} );
 	if ( $manual ) {
 		$order->add_order_note( $ok
+			/* translators: %s is the transaction status returned by WayForPay. */
 			? sprintf( __( 'WayForPay status: %s', 'wfp-checkout' ), sanitize_text_field( $data['transactionStatus'] ) )
 			: __( 'WayForPay could not verify the payment status.', 'wfp-checkout' ) );
 	}

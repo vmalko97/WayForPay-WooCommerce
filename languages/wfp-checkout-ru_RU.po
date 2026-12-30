@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wfp-checkout 1.1.0\n"
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Enable WayForPay"
+msgstr "Включить WayForPay"
+
+msgid "Title"
+msgstr "Название"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Pay by card, Apple Pay or Google Pay on WayForPay."
+msgstr "Оплата картой, Apple Pay или Google Pay на странице WayForPay."
+
+msgid "Enable diagnostic logging"
+msgstr "Включить журнал диагностики"
+
+msgid "WooCommerce \u2192 Status \u2192 Logs \u2192 wfp-checkout"
+msgstr "WooCommerce → Статус → Журналы → wfp-checkout"
+
+msgid "Show payment logos"
+msgstr "Показывать логотипы платёжных систем"
+
+msgid "Test mode"
+msgstr "Тестовый режим"
+
+msgid "Use the public demo merchant on local or staging sites only."
+msgstr "Используйте публичный демоаккаунт только на локальном или тестовом сайте."
+
+msgid "Merchant Account"
+msgstr "Логин продавца (Merchant Account)"
+
+msgid "Merchant Secret Key"
+msgstr "Секретный ключ (Merchant Secret Key)"
+
+msgid "Store domain"
+msgstr "Домен магазина"
+
+msgid "WayForPay domain without https://. Defaults to the site domain."
+msgstr "Домен в WayForPay без https://. По умолчанию используется домен сайта."
+
+msgid "WayForPay payment is unavailable."
+msgstr "Оплата WayForPay недоступна."
+
+msgid "Continue to WayForPay"
+msgstr "Перейти к оплате WayForPay"
+
+msgid "WayForPay requires a public HTTPS URL for callbacks. Service URL"
+msgstr "Для уведомлений WayForPay нужен публичный HTTPS-адрес. Service URL"
+
+msgid "The order is busy. Try again later."
+msgstr "Заказ обрабатывается. Попробуйте позже."
+
+msgid "Refund not confirmed. Check the WayForPay status before retrying."
+msgstr "Возврат не подтверждён. Перед повторной попыткой проверьте статус в WayForPay."
+
+msgid "Refund confirmed by WayForPay"
+msgstr "WayForPay подтвердил возврат средств"
+
+msgid "WayForPay status: %s"
+msgstr "Статус WayForPay: %s"
+
+msgid "WayForPay could not verify the payment status."
+msgstr "Не удалось подтвердить статус платежа WayForPay."
+
+msgid "Check WayForPay payment"
+msgstr "Проверить оплату WayForPay"
+
+msgid "WayForPay payments for classic and block checkout."
+msgstr "Оплата через WayForPay в классическом и блочном оформлении заказа."
