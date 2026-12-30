@@ -48,10 +48,15 @@ final class Gateway extends \WC_Payment_Gateway {
 		add_action( 'woocommerce_receipt_' . ID, [ $this, 'receipt' ] );
 	}
 
+	public function admin_options() {
+		require __DIR__ . '/admin/settings.php';
+	}
+
 	public function logos() {
-		if ( 'yes' !== $this->get_option( 'logos' ) ) {
-			return [];
-		}
+		return 'yes' === $this->get_option( 'logos' ) ? $this->brand_images() : [];
+	}
+
+	private function brand_images() {
 		$logos = [ 'WayForPay' => plugins_url( 'assets/wayforpay.png', __FILE__ ) ];
 		foreach ( [ 'Visa', 'Mastercard', 'Apple Pay', 'Google Pay' ] as $brand ) {
 			$path = '/assets/images/payment-methods/' . strtolower( str_replace( ' ', '', $brand ) ) . '.svg';

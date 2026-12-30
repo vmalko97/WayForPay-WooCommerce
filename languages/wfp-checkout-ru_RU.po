@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wfp-checkout 1.1.0\n"
+"Project-Id-Version: wfp-checkout 1.2.0\n"
 "Language: ru_RU\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -72,3 +72,33 @@ msgstr "Проверить оплату WayForPay"
 
 msgid "WayForPay payments for classic and block checkout."
 msgstr "Оплата через WayForPay в классическом и блочном оформлении заказа."
+
+msgid "Payment settings"
+msgstr "Настройки оплаты"
+
+msgid "Live credentials"
+msgstr "Реквизиты для реальных платежей"
+
+msgid "Checkout appearance"
+msgstr "Вид при оформлении заказа"
+
+msgid "Checkout preview"
+msgstr "Предпросмотр"
+
+msgid "Hidden from customers while disabled."
+msgstr "Покупатели не видят отключённый способ оплаты."
+
+msgid "Notifications and logs"
+msgstr "Уведомления и журнал"
+
+msgid "Copy URL"
+msgstr "Скопировать адрес"
+
+msgid "URL copied"
+msgstr "Адрес скопирован"
+
+msgid "Select and copy the URL manually."
+msgstr "Выделите и скопируйте адрес вручную."
+
+msgid "Payment notifications require a public HTTPS address."
+msgstr "Для уведомлений об оплате нужен публичный HTTPS-адрес."

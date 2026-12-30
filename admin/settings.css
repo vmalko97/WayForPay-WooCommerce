@@ -1,0 +1,147 @@
+.wfp-settings {
+	--accent: #0868ca;
+	--line: #e2e7ed;
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(338px, 1fr);
+	gap: 20px;
+	max-width: 1160px;
+	color: #192b41;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.wfp-settings .wfp-column { min-width: 0; }
+.wfp-settings section {
+	padding: 22px 24px;
+	background: white;
+	border: 1px solid #dce2e9;
+	border-radius: 12px;
+	box-shadow: 0 2px 4px #17335006;
+}
+.wfp-settings section + section { margin-top: 18px; }
+.wfp-settings section h3 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 16px;
+	margin: 0 0 18px;
+	color: inherit;
+}
+.wfp-settings h3 .dashicons { color: var(--accent); }
+.wfp-settings label, .wfp-settings summary { font-weight: 500; }
+.wfp-settings small, .wfp-settings .form-table p.description {
+	display: block;
+	margin: 5px 0 0;
+	color: #57697c;
+	font-size: 12px;
+	line-height: 1.5;
+	font-weight: 400;
+}
+.wfp-settings [hidden] { display: none; }
+.wfp-settings .wfp-switch {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+.wfp-settings .wfp-switch:not(h3 + label), .wfp-settings details {
+	border-top: 1px solid var(--line);
+	margin-top: 16px;
+	padding-top: 16px;
+}
+.wfp-settings .wfp-switch input[type=checkbox] {
+	appearance: none;
+	flex: none;
+	width: 40px;
+	height: 23px;
+	border: 0;
+	background: #8593a4;
+	border-radius: 20px;
+	margin: 0;
+	box-shadow: none;
+}
+.wfp-settings .wfp-switch input[type=checkbox]::before {
+	content: "";
+	display: block;
+	background: white;
+	border-radius: 50%;
+	width: 17px;
+	height: 17px;
+	margin: 3px;
+}
+.wfp-settings .wfp-switch input:checked { background: var(--accent); }
+.wfp-settings .wfp-switch input:checked::before { transform: translateX(17px); }
+.wfp-settings :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wfp-settings summary { color: var(--accent); cursor: pointer; }
+.wfp-settings details[open] summary { margin-bottom: 14px; }
+.wfp-settings table.form-table { margin: 0; }
+.wfp-settings .form-table :is(tbody,tr,th,td) {
+	display: block;
+	color: inherit;
+	padding: 0;
+	width: 100%;
+	margin: 0;
+	font-size: 14px;
+}
+.wfp-settings .form-table th { margin-bottom: 6px; }
+.wfp-settings .form-table tr + tr { margin-top: 14px; }
+.wfp-settings .form-table td fieldset label { display: none; }
+.wfp-settings .form-table td fieldset p { margin: 0; }
+.wfp-settings .form-table td :is(input,textarea), .wfp-settings #wfp-url {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 8px 11px;
+	border: 1px solid #b9c5d2;
+	border-radius: 6px;
+	min-height: 40px;
+	line-height: 1.5;
+	font-size: 14px;
+	color: inherit;
+}
+.wfp-settings .form-table td textarea { min-height: 76px; resize: vertical; }
+.wfp-settings .wfp-preview { background: linear-gradient(125deg,#f9fcff,#e7f2ff); border-color: #cbdff5; }
+.wfp-sample {
+	padding: 18px;
+	background: #fff;
+	border: 1px solid #91bff2;
+	border-radius: 9px;
+	overflow-wrap: anywhere;
+}
+.wfp-sample strong { display: flex; align-items: center; gap: 9px; }
+.wfp-sample strong::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	background: var(--accent);
+	border: 3px solid white;
+	box-shadow: 0 0 0 2px var(--accent);
+	border-radius: 50%;
+}
+.wfp-logos { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.wfp-logos img { height: 23px; width: auto; }
+.wfp-sample p { margin: 12px 0 0; color: #45596f; white-space: pre-line; }
+.wfp-sample p:empty { display: none; }
+.wfp-url { display: flex; margin-top: 6px; gap: 6px; }
+.wfp-settings #wfp-url { min-width: 0; background: #f7f9fc; font-size: 12px; }
+.wfp-settings .wfp-url button.button { display: grid; place-items: center; border-radius: 6px; }
+.wfp-settings + p.submit .button-primary { padding: 3px 18px; border-radius: 6px; }
+@media (max-width: 1030px) {
+	.wfp-settings { grid-template-columns: minmax(0,1fr); gap: 16px; }
+	.wfp-settings section { padding: 18px; }
+}
+#mainform .wfp-settings .form-table { margin: 0; border-spacing: 0; }
+#mainform .wfp-settings .form-table th { padding: 0; }
+#mainform .wfp-settings .form-table td input[type] { width: 100%; max-width: none; }
+#mainform .wfp-settings #wfp-url {
+	width: 100%;
+	height: auto;
+	resize: none;
+	overflow-wrap: anywhere;
+	field-sizing: content;
+}
+@media (max-width: 480px) {
+	#mainform .wfp-settings #wfp-url { min-height: 56px; }
+}
+#mainform .wfp-settings .wfp-url button .dashicons { margin: 0; line-height: 20px; padding: 0; }

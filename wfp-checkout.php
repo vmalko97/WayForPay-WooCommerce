@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WayForPay Checkout for WooCommerce
  * Description: WayForPay payments for classic and block checkout.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Text Domain: wfp-checkout
  * Domain Path: /languages
  * Requires PHP: 7.4
@@ -51,4 +51,12 @@ add_action( 'woocommerce_blocks_payment_method_type_registration', static functi
 
 add_action( 'woocommerce_api_wfp_checkout', static function () {
 	handle_callback();
+} );
+
+add_action( 'admin_enqueue_scripts', static function ( $hook ) {
+	if ( 'woocommerce_page_wc-settings' !== $hook || 'checkout' !== ( $_GET['tab'] ?? '' ) || ID !== ( $_GET['section'] ?? '' ) ) {
+		return;
+	}
+	wp_enqueue_style( 'wfp-settings', plugins_url( 'admin/settings.css', __FILE__ ), [], '1.2.0' );
+	wp_enqueue_script( 'wfp-settings', plugins_url( 'admin/settings.js', __FILE__ ), [], '1.2.0', true );
 } );
