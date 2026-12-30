@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wfp-checkout 1.3.0\n"
+"Project-Id-Version: wfp-checkout 1.3.1\n"
 "Language: uk\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -105,3 +105,6 @@ msgstr "Для сповіщень про оплату потрібна публ�
 
 msgid "Secure payment"
 msgstr "Захищена оплата"
+
+msgid "Return to payments"
+msgstr "Повернутися до платежів"

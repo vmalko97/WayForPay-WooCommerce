@@ -19,7 +19,7 @@ final class Blocks extends \Automattic\WooCommerce\Blocks\Payments\Integrations\
 		wp_register_script(
 			'wfp-checkout-blocks', plugins_url( 'blocks.js', __FILE__ ),
 			[ 'wc-blocks-registry', 'wc-settings', 'wp-element', 'wp-html-entities' ],
-			'1.3.0', true
+			VERSION, true
 		);
 		return [ 'wfp-checkout-blocks' ];
 	}

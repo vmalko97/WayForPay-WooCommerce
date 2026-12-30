@@ -1,14 +1,17 @@
 <?php
 /**
- * Plugin Name: WayForPay Checkout for WooCommerce
+ * Plugin Name: WFP Checkout – Payments via WayForPay for WooCommerce
  * Description: WayForPay payments for classic and block checkout.
- * Version: 1.3.0
+ * Version: 1.3.1
+ * Author: Vladyslav Malko
+ * Requires at least: 6.8
  * Text Domain: wfp-checkout
  * Domain Path: /languages
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * WC tested up to: 11.4
  * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  */
 namespace WFPCheckout;
 
@@ -18,9 +21,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 const ID = 'wfp_checkout';
 
-add_action( 'init', static function () {
-	load_plugin_textdomain( 'wfp-checkout', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-}, 0 );
+const VERSION = '1.3.1';
 
 require_once __DIR__ . '/credentials.php';
 require_once __DIR__ . '/logger.php';
@@ -54,7 +55,7 @@ add_action( 'woocommerce_api_wfp_checkout', static function () {
 } );
 
 function checkout_styles() {
-	wp_enqueue_style( 'wfp-checkout', plugins_url( 'assets/checkout.css', __FILE__ ), [], '1.3.0' );
+	wp_enqueue_style( 'wfp-checkout', plugins_url( 'assets/checkout.css', __FILE__ ), [], VERSION );
 }
 
 add_action( 'wp_enqueue_scripts', static function () {
@@ -64,10 +65,11 @@ add_action( 'wp_enqueue_scripts', static function () {
 }, 30 );
 
 add_action( 'admin_enqueue_scripts', static function ( $hook ) {
-	if ( 'woocommerce_page_wc-settings' !== $hook || 'checkout' !== ( $_GET['tab'] ?? '' ) || ID !== ( $_GET['section'] ?? '' ) ) {
+	global $current_tab, $current_section;
+	if ( 'woocommerce_page_wc-settings' !== $hook || 'checkout' !== $current_tab || ID !== $current_section ) {
 		return;
 	}
 	checkout_styles();
-	wp_enqueue_style( 'wfp-settings', plugins_url( 'admin/settings.css', __FILE__ ), [], '1.3.0' );
-	wp_enqueue_script( 'wfp-settings', plugins_url( 'admin/settings.js', __FILE__ ), [], '1.3.0', true );
+	wp_enqueue_style( 'wfp-settings', plugins_url( 'admin/settings.css', __FILE__ ), [], VERSION );
+	wp_enqueue_script( 'wfp-settings', plugins_url( 'admin/settings.js', __FILE__ ), [], VERSION, true );
 } );

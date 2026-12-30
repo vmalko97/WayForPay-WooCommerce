@@ -72,7 +72,7 @@
 	overflow-wrap: anywhere;
 }
 .wfp-heading .wc-block-components-payment-method-label { font: inherit; }
-#payment ul.payment_methods li.payment_method_wfp_checkout img.wfp-wordmark,
+#payment ul.payment_methods li.payment_method_wfp_checkout > label img,
 .wfp-heading img.wfp-wordmark {
 	display: block;
 	float: none;
@@ -143,7 +143,7 @@
 		font-size: 14px;
 		column-gap: 6px;
 	}
-	#payment ul.payment_methods li.payment_method_wfp_checkout img.wfp-wordmark,
+	#payment ul.payment_methods li.payment_method_wfp_checkout > label img,
 	.wfp-heading img.wfp-wordmark { width: 76px; }
 	.wfp-brands { gap: 5px; }
 }

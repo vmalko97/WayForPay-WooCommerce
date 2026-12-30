@@ -3,7 +3,11 @@ namespace WFPCheckout;
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/admin/settings.php';
+
 final class Gateway extends \WC_Payment_Gateway {
+	use Admin_Settings;
+
 	public function __construct() {
 		$this->id = ID;
 		$this->method_title = 'WayForPay Checkout';
@@ -41,15 +45,12 @@ final class Gateway extends \WC_Payment_Gateway {
 			],
 		];
 		$this->init_settings();
+		$this->icon = $this->logos()['WayForPay'] ?? '';
 		$this->enabled = $this->get_option( 'enabled' );
 		$this->title = $this->get_option( 'title' ) . ( test_mode() ? ' (TEST)' : '' );
 		$this->description = $this->get_option( 'description' );
 		add_action( 'woocommerce_update_options_payment_gateways_' . ID, [ $this, 'process_admin_options' ] );
 		add_action( 'woocommerce_receipt_' . ID, [ $this, 'receipt' ] );
-	}
-
-	public function admin_options() {
-		require __DIR__ . '/admin/settings.php';
 	}
 
 	public function logos() {
@@ -65,12 +66,6 @@ final class Gateway extends \WC_Payment_Gateway {
 			}
 		}
 		return $logos;
-	}
-
-	public function get_icon() {
-		$brand = $this->logos()['WayForPay'] ?? '';
-		$html = $brand ? sprintf( '<img class="wfp-wordmark" src="%s" alt="WayForPay">', esc_url( $brand ) ) : '';
-		return apply_filters( 'woocommerce_gateway_icon', $html, $this->id );
 	}
 
 	public function payment_fields() {
@@ -109,7 +104,7 @@ final class Gateway extends \WC_Payment_Gateway {
 	public function process_payment( $order_id ) {
 		$order = wc_get_order( $order_id );
 		if ( ! $order || ! $this->is_available() || ! $order->needs_payment() ) {
-			throw new \Exception( __( 'WayForPay payment is unavailable.', 'wfp-checkout' ) );
+			throw new \Exception( esc_html__( 'WayForPay payment is unavailable.', 'wfp-checkout' ) );
 		}
 
 		// A new checkout attempt gets its own reference. Refreshing the form reuses it.

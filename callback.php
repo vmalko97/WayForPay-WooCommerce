@@ -4,7 +4,7 @@ namespace WFPCheckout;
 defined( 'ABSPATH' ) || exit;
 
 function handle_callback() {
-	if ( 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
+	if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) {
 		wp_send_json( [ 'error' => 'POST required' ], 405 );
 	}
 	$data = json_decode( file_get_contents( 'php://input' ), true );

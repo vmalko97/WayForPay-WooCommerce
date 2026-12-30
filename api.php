@@ -61,6 +61,8 @@ function api_request( $order, $ref, $type, $params = [] ) {
 function with_order_lock( $id, $callback ) {
 	global $wpdb;
 	$lock = 'wfp_' . md5( $wpdb->prefix . $id );
+	// MySQL advisory locks are connection-specific. A cached value cannot serialize
+	// concurrent callbacks and refunds, and WordPress has no advisory lock API.
 	if ( ! $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock ) ) ) {
 		return null;
 	}
