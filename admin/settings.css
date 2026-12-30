@@ -119,10 +119,7 @@
 	box-shadow: 0 0 0 2px var(--accent);
 	border-radius: 50%;
 }
-.wfp-logos { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.wfp-logos img { height: 23px; width: auto; }
-.wfp-sample p { margin: 12px 0 0; color: #45596f; white-space: pre-line; }
-.wfp-sample p:empty { display: none; }
+.wfp-sample[data-logos=no] :is(.wfp-brands, .wfp-wordmark) { display: none; }
 .wfp-url { display: flex; margin-top: 6px; gap: 6px; }
 .wfp-settings #wfp-url { min-width: 0; background: #f7f9fc; font-size: 12px; }
 .wfp-settings .wfp-url button.button { display: grid; place-items: center; border-radius: 6px; }

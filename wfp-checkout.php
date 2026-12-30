@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WayForPay Checkout for WooCommerce
  * Description: WayForPay payments for classic and block checkout.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Text Domain: wfp-checkout
  * Domain Path: /languages
  * Requires PHP: 7.4
@@ -53,10 +53,21 @@ add_action( 'woocommerce_api_wfp_checkout', static function () {
 	handle_callback();
 } );
 
+function checkout_styles() {
+	wp_enqueue_style( 'wfp-checkout', plugins_url( 'assets/checkout.css', __FILE__ ), [], '1.3.0' );
+}
+
+add_action( 'wp_enqueue_scripts', static function () {
+	if ( function_exists( 'is_checkout' ) && ( is_checkout() || has_block( 'woocommerce/checkout' ) || has_shortcode( (string) get_post_field( 'post_content' ), 'woocommerce_checkout' ) ) ) {
+		checkout_styles();
+	}
+}, 30 );
+
 add_action( 'admin_enqueue_scripts', static function ( $hook ) {
 	if ( 'woocommerce_page_wc-settings' !== $hook || 'checkout' !== ( $_GET['tab'] ?? '' ) || ID !== ( $_GET['section'] ?? '' ) ) {
 		return;
 	}
-	wp_enqueue_style( 'wfp-settings', plugins_url( 'admin/settings.css', __FILE__ ), [], '1.2.0' );
-	wp_enqueue_script( 'wfp-settings', plugins_url( 'admin/settings.js', __FILE__ ), [], '1.2.0', true );
+	checkout_styles();
+	wp_enqueue_style( 'wfp-settings', plugins_url( 'admin/settings.css', __FILE__ ), [], '1.3.0' );
+	wp_enqueue_script( 'wfp-settings', plugins_url( 'admin/settings.js', __FILE__ ), [], '1.3.0', true );
 } );

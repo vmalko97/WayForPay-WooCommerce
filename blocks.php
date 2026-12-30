@@ -19,13 +19,14 @@ final class Blocks extends \Automattic\WooCommerce\Blocks\Payments\Integrations\
 		wp_register_script(
 			'wfp-checkout-blocks', plugins_url( 'blocks.js', __FILE__ ),
 			[ 'wc-blocks-registry', 'wc-settings', 'wp-element', 'wp-html-entities' ],
-			'1.1.0', true
+			'1.3.0', true
 		);
 		return [ 'wfp-checkout-blocks' ];
 	}
 
 	public function get_payment_method_data() {
 		return [
+			'secure'      => __( 'Secure payment', 'wfp-checkout' ),
 			'logos'       => $this->gateway->logos(),
 			'title'       => $this->gateway->get_title(),
 			'description' => wp_strip_all_tags( $this->gateway->get_description() ),

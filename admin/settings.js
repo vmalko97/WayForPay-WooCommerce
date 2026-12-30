@@ -7,7 +7,7 @@
 		root.querySelector( '.wfp-sample strong' ).textContent =
 			( field( 'title' ).value || 'WayForPay' ) + ( test.checked ? ' (TEST)' : '' );
 		root.querySelector( '.wfp-sample p' ).textContent = field( 'description' ).value;
-		root.querySelector( '.wfp-logos' ).hidden = ! field( 'logos' ).checked;
+		root.querySelector( '.wfp-sample' ).dataset.logos = field( 'logos' ).checked ? 'yes' : 'no';
 		root.querySelector( '.wfp-off' ).hidden = field( 'enabled' ).checked;
 	};
 	root.addEventListener( 'input', render );

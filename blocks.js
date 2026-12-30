@@ -7,15 +7,22 @@
 	const el = wp.element.createElement;
 	const decode = wp.htmlEntities.decodeEntities;
 	const title = decode( settings.title || 'WayForPay' );
+	const { WayForPay: wordmark, ...brands } = settings.logos || {};
 	const Label = ( { components } ) => el(
-		'span',
-		{ style: { display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px' } },
+		'span', { className: 'wfp-heading' },
 		el( components.PaymentMethodLabel, { text: title } ),
-		...Object.entries( settings.logos || {} ).map( ( [ alt, src ] ) =>
-			el( 'img', { key: alt, alt, src, style: { height: '22px', width: 'auto' } } )
+		wordmark && el( 'img', { className: 'wfp-wordmark', src: wordmark, alt: 'WayForPay' } )
+	);
+	const Content = () => el(
+		'div', { className: 'wfp-details' },
+		el( 'p', { className: 'wfp-description' }, decode( settings.description || '' ) ),
+		el( 'div', { className: 'wfp-methods' },
+			Object.keys( brands ).length > 0 && el( 'span', { className: 'wfp-brands' },
+				...Object.entries( brands ).map( ( [ alt, src ] ) => el( 'img', { key: alt, alt, src } ) )
+			),
+			el( 'span', { className: 'wfp-secure' }, decode( settings.secure ) )
 		)
 	);
-	const Content = () => el( 'div', null, decode( settings.description || '' ) );
 
 	wc.wcBlocksRegistry.registerPaymentMethod( {
 		name: 'wfp_checkout',

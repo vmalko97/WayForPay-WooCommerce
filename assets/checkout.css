@@ -1,0 +1,149 @@
+/* Classic checkout and order-pay. WooCommerce controls the radio and disclosure. */
+#payment ul.payment_methods li.payment_method_wfp_checkout {
+	box-sizing: border-box;
+	margin: 8px 0 0;
+	padding: 0;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1px #d2dae4;
+	color: #172c45;
+	position: relative;
+}
+#payment ul.payment_methods li.payment_method_wfp_checkout:has(> input:checked) {
+	box-shadow: inset 0 0 0 1.5px #1674d1;
+}
+#payment ul.payment_methods li.payment_method_wfp_checkout > input[type=radio] {
+	position: absolute;
+	inset-inline-start: 16px;
+	top: 20px;
+	margin: 0;
+	width: 18px;
+	height: 18px;
+	accent-color: #096bc7;
+}
+#payment li.payment_method_wfp_checkout > label {
+	padding: 13px 18px;
+	margin: 0;
+	padding-inline-start: 46px;
+	cursor: pointer;
+}
+#payment li.payment_method_wfp_checkout:has(> input[style*="display: none"]) > label {
+	padding-inline-start: 18px;
+}
+#payment li.payment_method_wfp_checkout > .payment_box {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	margin: 0;
+	padding: 0 18px 16px;
+	width: 100%;
+	box-sizing: border-box;
+}
+#payment li.payment_method_wfp_checkout > .payment_box::before { display: none; }
+
+/* Scope block overrides to our own option, preserving the native focus ring. */
+.wc-block-components-radio-control-accordion-option:has(.wfp-heading) {
+	background: #fff;
+	color: #172c45;
+}
+.wc-block-components-radio-control-accordion-option:has(.wfp-heading):has(input:checked) {
+	box-shadow: inset 0 0 0 1.5px #1674d1;
+}
+.wc-block-components-radio-control-accordion-option:has(.wfp-heading) input[type=radio]:checked {
+	border-color: #096bc7;
+}
+.wc-block-components-radio-control-accordion-option:has(.wfp-heading) input[type=radio]:checked::before {
+	background: #096bc7;
+}
+.wc-block-components-radio-control__label:has(> .wfp-heading) { width: 100%; }
+.wc-block-components-radio-control__option:has(.wfp-heading) { padding-block: 13px; }
+
+#payment li.payment_method_wfp_checkout > label, .wfp-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	min-height: 32px;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+.wfp-heading .wc-block-components-payment-method-label { font: inherit; }
+#payment ul.payment_methods li.payment_method_wfp_checkout img.wfp-wordmark,
+.wfp-heading img.wfp-wordmark {
+	display: block;
+	float: none;
+	margin: 0;
+	padding: 0;
+	width: 92px;
+	height: auto;
+	max-width: 100%;
+	max-height: none;
+}
+.wfp-details {
+	color: #40566e;
+	font-family: inherit;
+	line-height: 1.5;
+	text-align: start;
+}
+.wfp-details p.wfp-description, #payment .payment_box .wfp-details p.wfp-description {
+	margin: 0 0 14px;
+	color: inherit;
+	font-size: 14px;
+	line-height: 1.5;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+.wfp-details p.wfp-description:empty { display: none; }
+.wfp-methods, .wfp-brands, .wfp-secure {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 7px;
+}
+.wfp-methods {
+	justify-content: space-between;
+	gap: 12px;
+	padding-top: 13px;
+	border-top: 1px solid #e0e8f1;
+}
+#payment ul.payment_methods li.payment_method_wfp_checkout .wfp-brands img,
+.wfp-details .wfp-brands img {
+	display: block;
+	float: none;
+	width: 44px;
+	height: 28px;
+	object-fit: contain;
+	padding: 0;
+	margin: 0;
+	max-height: none;
+	border-radius: 4px;
+	background: white;
+	box-shadow: 0 0 0 1px #e1e6ed;
+}
+.wfp-secure {
+	color: #08725f;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.5;
+	gap: 5px;
+}
+.wfp-secure::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	background: url(lock.svg) center / contain no-repeat;
+}
+.wfp-heading { flex: 1; min-width: 0; }
+@media (max-width: 480px) {
+	#payment li.payment_method_wfp_checkout > label, .wfp-heading {
+		font-size: 14px;
+		column-gap: 6px;
+	}
+	#payment ul.payment_methods li.payment_method_wfp_checkout img.wfp-wordmark,
+	.wfp-heading img.wfp-wordmark { width: 76px; }
+	.wfp-brands { gap: 5px; }
+}

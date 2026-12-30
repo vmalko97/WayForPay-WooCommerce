@@ -8,7 +8,7 @@ final class Gateway extends \WC_Payment_Gateway {
 		$this->id = ID;
 		$this->method_title = 'WayForPay Checkout';
 		$this->method_description = __( 'WayForPay requires a public HTTPS URL for callbacks. Service URL', 'wfp-checkout' ) . ' ' . esc_url( WC()->api_request_url( ID ) );
-		$this->has_fields = false;
+		$this->has_fields = true;
 		$this->supports = [ 'products', 'refunds' ];
 		$this->form_fields = [
 			'enabled'          => [
@@ -68,11 +68,32 @@ final class Gateway extends \WC_Payment_Gateway {
 	}
 
 	public function get_icon() {
-		$html = '';
-		foreach ( $this->logos() as $brand => $url ) {
-			$html .= sprintf( '<img src="%s" alt="%s" style="float:none;height:22px;width:auto;margin:2px;vertical-align:middle">', esc_url( $url ), esc_attr( $brand ) );
-		}
+		$brand = $this->logos()['WayForPay'] ?? '';
+		$html = $brand ? sprintf( '<img class="wfp-wordmark" src="%s" alt="WayForPay">', esc_url( $brand ) ) : '';
 		return apply_filters( 'woocommerce_gateway_icon', $html, $this->id );
+	}
+
+	public function payment_fields() {
+		$this->render_payment_details( $this->logos() );
+	}
+
+	private function render_payment_details( $logos ) {
+		unset( $logos['WayForPay'] );
+		?>
+		<div class="wfp-details">
+			<p class="wfp-description"><?php echo esc_html( wp_strip_all_tags( $this->get_description() ) ); ?></p>
+			<div class="wfp-methods">
+				<?php if ( $logos ) : ?>
+					<span class="wfp-brands">
+						<?php foreach ( $logos as $brand => $url ) : ?>
+							<img src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( $brand ); ?>">
+						<?php endforeach; ?>
+					</span>
+				<?php endif; ?>
+				<span class="wfp-secure"><?php esc_html_e( 'Secure payment', 'wfp-checkout' ); ?></span>
+			</div>
+		</div>
+		<?php
 	}
 
 	public function is_available() {

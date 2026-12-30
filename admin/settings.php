@@ -44,14 +44,12 @@ wc_back_header( $this->get_method_title(), esc_html__( 'Return to payments', 'wo
 	<div class="wfp-column">
 		<section class="wfp-preview">
 			<h3><span class="dashicons dashicons-visibility"></span><?php esc_html_e( 'Checkout preview', 'wfp-checkout' ); ?></h3>
-			<div class="wfp-sample">
-				<strong><?php echo esc_html( $this->title ); ?></strong>
-				<div class="wfp-logos" <?php echo $this->logos() ? '' : 'hidden'; ?>>
-					<?php foreach ( $this->brand_images() as $brand => $url ) : ?>
-						<img src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( $brand ); ?>">
-					<?php endforeach; ?>
+			<div class="wfp-sample" data-logos="<?php echo esc_attr( $this->get_option( 'logos' ) ); ?>">
+				<div class="wfp-heading">
+					<strong><?php echo esc_html( $this->title ); ?></strong>
+					<img class="wfp-wordmark" src="<?php echo esc_url( $this->brand_images()['WayForPay'] ); ?>" alt="WayForPay">
 				</div>
-				<p><?php echo esc_html( wp_strip_all_tags( $this->description ) ); ?></p>
+				<?php $this->render_payment_details( $this->brand_images() ); ?>
 			</div>
 			<small class="wfp-off" <?php echo 'yes' === $this->enabled ? 'hidden' : ''; ?>><?php esc_html_e( 'Hidden from customers while disabled.', 'wfp-checkout' ); ?></small>
 		</section>
